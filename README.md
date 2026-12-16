@@ -1,6 +1,12 @@
-# mod-ss-skyloft-skin
+# Skyloft Outfit
 
 A lightweight, asset-free ExeFS code mod for *The Legend of Zelda: Skyward Sword HD* (Nintendo Switch) that lets Link wear his **Skyloft costume** instead of the Green Hero Tunic throughout the game — without RomFS asset swaps, save edits, or touching story progression flags.
+
+## About
+I think Link's original Skyloft outfit has a much more interesting design than the plain old green tunic. I understand why Nintendo included the classic tunic, given that Skyward Sword is the first game in the timeline, but its style feels outdated and better suited for a traditional medieval setting. In fact, being able to change outfits freely is easily one of the most beloved features of Breath of the Wild.
+
+## Warning
+The mod wasn't tested during history gameplay and for emulators even if it was targeted for them, please report bugs by opening issues or on gamebanana comments. Feel free to leave a feedeback.
 
 ## Features
 - **ExeFS-only (4-byte patch):** No external RomFS models or textures required.
@@ -17,7 +23,7 @@ A lightweight, asset-free ExeFS code mod for *The Legend of Zelda: Skyward Sword
 ## Installation
 
 ### Nintendo Switch (Atmosphère — Drag & Drop)
-1. Copy the `atmosphere/` folder from `bin/` directly onto the root of your Switch SD card (merging folders).
+1. Copy the `atmosphere/` folder directly onto the root of your Switch SD card (merging folders).
    - Both **1.0.1** and **1.0.0** `.ips` patches are included under `/atmosphere/exefs_patches/SkyloftSkin/`; Atmosphère automatically loads the one matching your installed game version.
 2. Reboot / launch *Skyward Sword HD*.
 
