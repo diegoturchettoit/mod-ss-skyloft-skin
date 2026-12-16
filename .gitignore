@@ -1,0 +1,15 @@
+# Local decompilation workspace & AI byproducts (never push to public repo)
+decomp/
+scratch/
+AGENTS.md
+
+# Game binaries & build/patch byproducts
+*.nso
+*.elf
+*.uncompressed
+*.ips
+!bin/**/*.ips
+*.nca
+*.nsp
+*.xci
+*.keys
