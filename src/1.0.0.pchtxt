@@ -1,0 +1,28 @@
+@nsobid-D824D4B1BBD45D03668380D6D041BA4CA00A64FF
+
+// The Legend of Zelda: Skyward Sword HD (Title ID: 01002DA013484000)
+// Version: 1.0.0 (Full NSO Build ID: D824D4B1BBD45D03668380D6D041BA4CA00A64FF000000000000000000000000)
+//
+// Skyloft Costume Mod (ExeFS-only, no RomFS assets, preserves all story flags)
+//
+// Inside dAcPy_c::createHeap (v1.0.0 VMA 0x7100ab1334, offset 0x00AB1334):
+//   - If PLSiren is loaded (Silent Realm), player->mModelType (+0x1a2b) is set to 2 ("Sl").
+//   - Otherwise StoryflagManager::getFlag(0x24) ("Got Hero's Clothes") is checked:
+//       * 0 (not obtained) -> branches to 0x7100ab3bb8, setting mModelType = 1 (Skyloft: pl_body/pl_head/al_face/pl_hands)
+//       * nonzero          -> falls through to 0x7100ab1994, setting mModelType = 0 (Hero Tunic: al/al_head/al_face/al_hands)
+//
+// Changing the conditional branch at 0x00AB1990 from `b.eq 0x7100ab3bb8` to unconditional `b 0x7100ab3bb8`
+// forces Link to always load the Skyloft costume (mModelType = 1) outside the Silent Realm while:
+//   - Leaving Storyflag 0x24 untouched in RAM and save data (no broken NPC dialogue or cutscenes)
+//   - Preserving the Silent Realm model (mModelType = 2)
+//   - Automatically updating Link's World Map & HUD icons to match the Skyloft costume
+
+@flag print_values
+@flag offset_shift 0x100
+
+@enabled
+// dAcPy_c::createHeap @ 0x7100ab1990 (NSO .text offset 0x00AB1990; file offset 0x00AB1A90 with +0x100 shift)
+// Original: 40110154  ->  b.eq 0x7100ab3bb8
+// Patched:  8A080014  ->  b    0x7100ab3bb8  (always select mModelType = 1 / Skyloft costume)
+00AB1990 8A080014
+@stop
